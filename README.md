@@ -251,3 +251,42 @@ Follow **[ATTACKS-AND-FINDINGS.md](./ATTACKS-AND-FINDINGS.md)** to:
 
 ## 📜 License
 MIT License — Free to use for learning and portfolio purposes.
+
+
+## Beginner-Friendly Terms & Lab Guide
+
+| Term | Plain-English meaning |
+|---|---|
+| **SIEM** | Security Information and Event Management — a platform that collects, searches, and correlates security logs. |
+| **Multi-SIEM** | Using more than one SIEM platform to compare how each one ingests data, detects activity, and presents alerts. |
+| **Splunk** | A platform used to search and analyze machine-generated data with SPL. |
+| **Microsoft Sentinel** | Microsoft's cloud-based SIEM and security orchestration platform; KQL is used to query its data. |
+| **Wazuh** | An open-source security monitoring platform that includes log analysis, endpoint monitoring, and security detection capabilities. |
+| **ELK Stack** | Elasticsearch, Logstash, and Kibana — tools commonly used to collect, search, and visualize log data. |
+| **Sysmon** | A Windows system service that records detailed activity such as process creation and network connections. |
+| **Universal Forwarder (UF)** | A lightweight Splunk agent that forwards data from a machine to a Splunk instance. |
+| **Virtual machine (VM)** | A software-based computer that runs its own operating system inside a host computer. |
+| **Log ingestion** | The process of collecting data and bringing it into a SIEM for searching. |
+| **Correlation** | Connecting multiple events to identify a larger activity pattern. |
+| **Signature-based detection** | Detection that looks for a known pattern or indicator. |
+| **Behaviour-based detection** | Detection that looks for unusual activity or sequences of behaviour. |
+| **Detection gap** | An attack or activity that one tool does not identify under the tested configuration. |
+| **Jira ticket automation** | Automatically creating a work item when an alert meets defined conditions. A ticket records the investigation; it does not itself contain the threat. |
+| **MITRE ATT&CK** | A framework that names and organizes attacker tactics and techniques. |
+
+### How to interpret the lab results
+
+A comparison is only meaningful when the SIEM platforms receive comparable data, use clearly documented rules, and share the same test window. A platform not generating an alert does not automatically mean it cannot detect the activity; parsing, configuration, licensing, and rule coverage may differ. Record the exact setup and validate each finding.
+
+**Resource note:** A five-VM setup can be resource-intensive. Start with one SIEM and one endpoint, confirm log flow, and add platforms gradually.
+
+
+---
+
+## Maintainer & Learning Notes
+
+Maintained by **Praharsh Kumar** as part of an entry-level cybersecurity and technical learning portfolio. This README is written to help beginners understand the purpose of the project and the terms used in it.
+
+When reusing any dataset, screenshot, sample log, code, or other third-party material, keep the original author's credit and follow the source project's license. Existing source references in this README are retained.
+
+[GitHub](https://github.com/praharshkumar23) · [LinkedIn](https://www.linkedin.com/in/praharshkumar23)
