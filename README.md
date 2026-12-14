@@ -2,36 +2,32 @@
 
 ![SOC Lab](https://img.shields.io/badge/Status-Active-brightgreen)
 ![SIEM](https://img.shields.io/badge/SIEMs-4%20Platforms-blue)
-![Attacks](https://img.shields.io/badge/Attacks%20Simulated-30%2B-red)
 ![MITRE](https://img.shields.io/badge/MITRE%20ATT%26CK-Mapped-orange)
 
 ---
 
 ## 🎯 Project Overview
 
-A production-grade **Security Operations Center (SOC) simulation lab** comparing detection capabilities across **4 major SIEM platforms**: Splunk, Microsoft Sentinel, Wazuh, and ELK Stack — with full **Jira Cloud ticketing automation**.
+A hands-on SOC learning lab for working with security logs, investigating simulated activity, comparing SIEM workflows, and connecting Splunk alerts to Jira Cloud.
 
-Simulated **30+ real-world attack scenarios** to identify detection gaps, practice cross-correlation, and demonstrate behavioral analysis over signature-based detection.
+The environment brings together Splunk, Microsoft Sentinel, Wazuh, and the ELK Stack. The supporting setup and attack notes document the intended configuration and the investigation exercises. This is a personal lab, not a production SOC deployment.
 
 ---
 
 ## 🔍 Why This Project?
 
 ### Problem
-Different SIEM platforms detect threats differently. A single SIEM might miss critical attacks that another platform catches. Also, real SOC teams don't just detect — they **respond and track** using ticketing systems.
+I wanted to move beyond reading about SIEM platforms and get practical experience with log collection, alert investigation, and incident tracking. I also wanted to understand why the same activity can appear differently across tools.
 
-### Solution
-This lab answers:
-- ✅ Which SIEM detects specific attack types best?
-- ✅ How to correlate events across multiple data sources?
-- ✅ Why behavioral analysis beats signature-based detection?
-- ✅ How to automate incident ticketing from SIEM alerts?
+### What I wanted to work through
+- How Windows endpoint events are collected and searched.
+- How to investigate suspicious authentication and process activity.
+- How to compare alerts and queries across SIEM platforms.
+- How to use event context and timelines before deciding whether to escalate.
+- How a Splunk alert can be passed into a Jira incident workflow.
 
-### Real Impact
-- **18% more threats detected** using multi-SIEM correlation vs. single platform
-- **47% of malware had 0/70 VirusTotal score** but showed behavioral IOCs
-- **False positive reduction** through cross-platform context validation
-- **Automated Jira ticket creation** on every Splunk alert trigger
+### What this lab covers
+The repository contains setup instructions, simulated attack scenarios, detection queries, investigation notes, and a Splunk-to-Jira integration walkthrough. Detection comparisons should be treated as lab observations, not universal product rankings.
 
 ---
 
@@ -164,6 +160,62 @@ ERROR: Priority (low) is not present under the domain
 
 ---
 
+## 🧪 What I Worked On
+
+I used the lab to work through the main parts of a SOC investigation:
+
+- Set up SIEM components and prepared them to receive security events.
+- Configured Windows event collection using the Splunk Universal Forwarder and Sysmon.
+- Worked with Windows authentication, process, and system activity.
+- Used SPL and KQL examples to search for suspicious activity.
+- Reviewed simulated scenarios such as repeated failed logons, encoded PowerShell, persistence, log clearing, and unusual network activity.
+- Used MITRE ATT&CK technique IDs to describe the behaviour being investigated.
+- Connected Splunk alert actions to Jira Cloud so an alert could create an incident ticket.
+
+The attack scenarios and queries are documented in [ATTACKS-AND-FINDINGS.md](./ATTACKS-AND-FINDINGS.md). The installation steps are in [SETUP.md](./SETUP.md).
+
+---
+
+## 🔎 How I Approach an Investigation
+
+For each simulated alert, the aim is to establish what happened before deciding whether it needs escalation:
+
+1. Confirm that the relevant endpoint logs reached the SIEM.
+2. Check the event fields, timestamp, hostname, user, and source.
+3. Search for related events around the same time.
+4. Build a short timeline instead of judging one event in isolation.
+5. Check whether the activity has a legitimate explanation.
+6. Record the evidence and map the behaviour to MITRE ATT&CK where appropriate.
+7. Document the verdict and any follow-up action.
+
+An alert is a starting point for investigation, not proof of compromise. The queries in this repository are examples to test and tune in the lab.
+
+---
+
+## 🛠️ Issues I Ran Into
+
+One issue came up while connecting Splunk alert actions to Jira Cloud. Jira rejected the priority value because the integration sent `low`, while the Jira project expected `Low`.
+
+I checked the configured priority values and changed the alert action to use the exact value expected by Jira. The integration then created test tickets. The README's Jira section includes the error and the correction.
+
+This was a useful reminder to check field mappings and accepted values when troubleshooting integrations.
+
+---
+
+## 📚 What I Learned
+
+Working through this lab gave me practice with Windows log collection, SIEM searches, event correlation, basic alert triage, MITRE ATT&CK mapping, and incident documentation. It also showed me why context matters: a process or authentication event on its own may not be enough to decide whether activity is malicious.
+
+---
+
+## ⚠️ Scope and Limitations
+
+This is a learning environment using simulated activity. Results depend on the data sources, rules, configurations, and test conditions used at the time. A detection gap in one test does not prove that a SIEM product cannot detect that behaviour.
+
+The numerical detection and false-positive comparisons elsewhere in the repository should not be treated as independently validated performance measurements unless the test dataset, rule versions, time window, and calculation method are documented. The lab also does not represent a production deployment.
+
+---
+
 ## 📂 Repository Structure
 
 ```
@@ -245,7 +297,7 @@ Follow **[ATTACKS-AND-FINDINGS.md](./ATTACKS-AND-FINDINGS.md)** to:
 
 ## 🎓 For Your CV
 
-> "Built production-grade 5-VM Multi-SIEM SOC Lab comparing Splunk, Microsoft Sentinel, Wazuh, and ELK Stack. Simulated 30+ MITRE ATT&CK techniques, identified 18% more threats through cross-SIEM correlation, and integrated Splunk with Jira Cloud for automated incident ticket creation."
+> "Built a multi-SIEM SOC learning lab using Splunk, Microsoft Sentinel, Wazuh, and the ELK Stack. Worked on Windows log collection, simulated security-event investigations, detection queries, MITRE ATT&CK mapping, and Splunk-to-Jira alert ticketing."
 
 ---
 
